@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Karina – Mahasiswa FISIP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #dce6f0;
+      --shadow-light: #ffffff;
+      --shadow-dark: #b0c2d8;
+      --primary: #4a90c4;
+      --primary-deep: #2d6ea8;
+      --accent: #6baed6;
+      --text-dark: #2c3e54;
+      --text-mid: #5a6f87;
+      --text-light: #8fa5bc;
+      --neu-flat: 8px 8px 18px var(--shadow-dark), -8px -8px 18px var(--shadow-light);
+      --neu-inset: inset 4px 4px 10px var(--shadow-dark), inset -4px -4px 10px var(--shadow-light);
+      --neu-btn: 6px 6px 14px var(--shadow-dark), -4px -4px 10px var(--shadow-light);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text-dark);
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    /* ── HERO CARD ── */
+    .hero-card {
+      background: var(--bg);
+      border-radius: 2rem;
+      box-shadow: var(--neu-flat);
+      padding: 3rem 2.5rem 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(74,144,196,0.12), transparent 70%);
+      pointer-events: none;
+    }
+
+    .avatar-wrap {
+      flex-shrink: 0;
+    }
+
+    .avatar-outer {
+      width: 130px; height: 130px;
+      border-radius: 50%;
+      box-shadow: var(--neu-flat);
+      padding: 6px;
+      background: var(--bg);
+    }
+
+    .avatar-inner {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      box-shadow: var(--neu-inset);
+      background: linear-gradient(135deg, #b8d4ea 0%, #7aaecb 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      font-family: 'Playfair Display', serif;
+      color: #fff;
+      text-shadow: 1px 2px 6px rgba(0,0,0,0.2);
+      letter-spacing: 1px;
+    }
+
+    .hero-info { flex: 1; min-width: 200px; }
+
+    .badge {
+      display: inline-block;
+      background: var(--bg);
+      box-shadow: var(--neu-btn);
+      border-radius: 50px;
+      padding: 0.3rem 1rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--primary-deep);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.1;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-title {
+      font-size: 1rem;
+      color: var(--primary);
+      font-weight: 500;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-bio {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+      max-width: 420px;
+    }
+
+    /* ── STATS ROW ── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .stat-card {
+      background: var(--bg);
+      border-radius: 1.4rem;
+      box-shadow: var(--neu-flat);
+      padding: 1.5rem 1rem;
+      text-align: center;
+      transition: box-shadow 0.3s;
+    }
+
+    .stat-card:hover {
+      box-shadow: var(--neu-inset);
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      margin-top: 0.3rem;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── SECTION CARD ── */
+    .section-card {
+      background: var(--bg);
+      border-radius: 1.8rem;
+      box-shadow: var(--neu-flat);
+      padding: 2rem 2.2rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--text-dark);
+      margin-bottom: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-title .icon-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: 0 0 8px rgba(74,144,196,0.5);
+      flex-shrink: 0;
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .skill-chip {
+      background: var(--bg);
+      box-shadow: var(--neu-btn);
+      border-radius: 50px;
+      padding: 0.45rem 1.1rem;
+      font-size: 0.82rem;
+      color: var(--text-mid);
+      font-weight: 500;
+      transition: all 0.25s;
+      cursor: default;
+    }
+
+    .skill-chip:hover {
+      box-shadow: var(--neu-inset);
+      color: var(--primary-deep);
+    }
+
+    /* ── INTERESTS ── */
+    .interest-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 1rem;
+    }
+
+    .interest-item {
+      background: var(--bg);
+      box-shadow: var(--neu-btn);
+      border-radius: 1.2rem;
+      padding: 1.1rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.87rem;
+      color: var(--text-mid);
+      font-weight: 500;
+      transition: all 0.3s;
+      cursor: default;
+    }
+
+    .interest-item:hover {
+      box-shadow: var(--neu-inset);
+      color: var(--primary);
+    }
+
+    .interest-icon {
+      font-size: 1.3rem;
+    }
+
+    /* ── EXPERIENCE / TIMELINE ── */
+    .timeline { display: flex; flex-direction: column; gap: 1.2rem; }
+
+    .timeline-item {
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+    }
+
+    .tl-dot-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .tl-dot {
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--bg);
+      box-shadow: 4px 4px 8px var(--shadow-dark), -3px -3px 7px var(--shadow-light);
+      border: 2px solid var(--accent);
+      margin-top: 3px;
+    }
+
+    .tl-line {
+      width: 2px;
+      flex: 1;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+      min-height: 30px;
+      margin-top: 4px;
+    }
+
+    .tl-content {
+      background: var(--bg);
+      box-shadow: var(--neu-btn);
+      border-radius: 1rem;
+      padding: 1rem 1.2rem;
+      flex: 1;
+    }
+
+    .tl-title { font-weight: 600; font-size: 0.9rem; color: var(--text-dark); }
+    .tl-org { font-size: 0.8rem; color: var(--primary); margin: 0.2rem 0; }
+    .tl-year { font-size: 0.75rem; color: var(--text-light); }
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+
+    .contact-btn {
+      background: var(--bg);
+      box-shadow: var(--neu-btn);
+      border-radius: 1.2rem;
+      padding: 1rem 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-mid);
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    .contact-btn:hover {
+      box-shadow: var(--neu-inset);
+      color: var(--primary-deep);
+    }
+
+    .contact-btn .c-icon {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--bg);
+      box-shadow: 3px 3px 8px var(--shadow-dark), -2px -2px 6px var(--shadow-light);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-light);
+      padding-bottom: 1rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .hero-card { padding: 2rem 1.5rem; flex-direction: column; align-items: center; text-align: center; }
+      .hero-bio { margin: 0 auto; }
+      .stats-row { grid-template-columns: repeat(3, 1fr); gap: 0.8rem; }
+      .stat-num { font-size: 1.5rem; }
+      .section-card { padding: 1.5rem 1.2rem; }
+      .avatar-outer { width: 110px; height: 110px; }
+      .avatar-inner { font-size: 2.4rem; }
+    }
+
+    /* ── ENTRANCE ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-card   { animation: fadeUp 0.6s ease both; }
+    .stats-row   { animation: fadeUp 0.6s 0.15s ease both; }
+    .section-card:nth-of-type(1) { animation: fadeUp 0.6s 0.25s ease both; }
+    .section-card:nth-of-type(2) { animation: fadeUp 0.6s 0.35s ease both; }
+    .section-card:nth-of-type(3) { animation: fadeUp 0.6s 0.45s ease both; }
+    .section-card:nth-of-type(4) { animation: fadeUp 0.6s 0.55s ease both; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero-card">
+    <div class="avatar-wrap">
+      <div class="avatar-outer">
+        <div class="avatar-inner">K</div>
+      </div>
+    </div>
+    <div class="hero-info">
+      <div class="badge">✦ Mahasiswa FISIP</div>
+      <h1 class="hero-name">Karina</h1>
+      <p class="hero-title">Ilmu Komunikasi · Universitas Indonesia</p>
+      <p class="hero-bio">
+        Mahasiswa semester 6 yang passionate di bidang komunikasi politik, media digital, dan kebijakan publik. Aktif di berbagai organisasi kampus dan komunitas sosial.
+      </p>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-num">3.87</div>
+      <div class="stat-label">IPK Kumulatif</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">12+</div>
+      <div class="stat-label">Organisasi</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Penghargaan</div>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="section-card">
+    <h2 class="section-title"><span class="icon-dot"></span> Keahlian</h2>
+    <div class="skills-grid">
+      <span class="skill-chip">Komunikasi Politik</span>
+      <span class="skill-chip">Penulisan Akademik</span>
+      <span class="skill-chip">Media Sosial</span>
+      <span class="skill-chip">Public Speaking</span>
+      <span class="skill-chip">Riset Kualitatif</span>
+      <span class="skill-chip">Jurnalistik</span>
+      <span class="skill-chip">Hubungan Masyarakat</span>
+      <span class="skill-chip">Analisis Kebijakan</span>
+      <span class="skill-chip">Adobe Premiere</span>
+      <span class="skill-chip">Canva Design</span>
+    </div>
+  </div>
+
+  <!-- INTERESTS -->
+  <div class="section-card">
+    <h2 class="section-title"><span class="icon-dot"></span> Minat & Bidang</h2>
+    <div class="interest-list">
+      <div class="interest-item"><span class="interest-icon">🗳️</span> Politik & Demokrasi</div>
+      <div class="interest-item"><span class="interest-icon">📰</span> Jurnalisme Digital</div>
+      <div class="interest-item"><span class="interest-icon">🌐</span> Media & Masyarakat</div>
+      <div class="interest-item"><span class="interest-icon">📊</span> Riset Sosial</div>
+      <div class="interest-item"><span class="interest-icon">✍️</span> Penulisan Esai</div>
+      <div class="interest-item"><span class="interest-icon">🎙️</span> Podcast & Siaran</div>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div class="section-card">
+    <h2 class="section-title"><span class="icon-dot"></span> Pengalaman & Organisasi</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="tl-dot-wrap"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">Ketua Divisi Komunikasi</div>
+          <div class="tl-org">BEM FISIP Universitas Indonesia</div>
+          <div class="tl-year">2024 – Sekarang</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-dot-wrap"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">Redaktur Majalah Kampus</div>
+          <div class="tl-org">FISIP News · Pers Mahasiswa</div>
+          <div class="tl-year">2023 – 2024</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-dot-wrap"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">Delegasi Model PBB</div>
+          <div class="tl-org">ULMUN National Conference, Yogyakarta</div>
+          <div class="tl-year">2023</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">Anggota Komunitas Sosial</div>
+          <div class="tl-org">Rumah Belajar Anak Pelangi · Volunteer</div>
+          <div class="tl-year">2022 – Sekarang</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="section-card">
+    <h2 class="section-title"><span class="icon-dot"></span> Hubungi Saya</h2>
+    <div class="contact-grid">
+      <a class="contact-btn" href="mailto:karina@email.com">
+        <div class="c-icon">📧</div>
+        <span>karina@email.com</span>
+      </a>
+      <a class="contact-btn" href="#">
+        <div class="c-icon">📸</div>
+        <span>@karina.fisip</span>
+      </a>
+      <a class="contact-btn" href="#">
+        <div class="c-icon">💼</div>
+        <span>LinkedIn</span>
+      </a>
+      <a class="contact-btn" href="#">
+        <div class="c-icon">🐦</div>
+        <span>@karinatweet</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>© 2025 Karina · Mahasiswa FISIP · Dibuat dengan 💙</footer>
+
+</div>
+</body>
+</html>
